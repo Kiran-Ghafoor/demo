@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-display);
+    --font-display: 'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    /* Warm chat surface — slightly deeper than the page background so the
+       conversation area reads as a calm, distinct layer. */
+    --color-chat-surface: var(--chat-surface);
+    /* Brand tokens — kept separate from the shadcn scale above so they read
+       as deliberate accents rather than remapped defaults. */
+    --color-signal: var(--signal);
+    --color-signal-foreground: var(--signal-foreground);
+    --color-signal-soft: var(--signal-soft);
+    --color-ember: var(--ember);
+    --color-ember-foreground: var(--ember-foreground);
+    --color-ember-soft: var(--ember-soft);
+    --color-rail: var(--rail);
+    --color-rail-foreground: var(--rail-foreground);
+    --color-rail-muted: var(--rail-muted);
+    --color-rail-border: var(--rail-border);
+    /* Error notification — quiet warm surface with a subtle red accent. */
+    --color-toast-error: var(--toast-error);
+    --color-toast-error-bg: var(--toast-error-bg);
+    --color-toast-error-border: var(--toast-error-border);
+    --color-toast-error-text: var(--toast-error-text);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    /* Calm, low-opacity shadows tuned to the paper/ink palette so elevation
+       reads as subtle layering rather than a heavy drop. */
+    --shadow-sm: 0 1px 2px oklch(0.22 0.02 160 / 0.05);
+    --shadow-md: 0 1px 3px oklch(0.22 0.02 160 / 0.05), 0 6px 16px oklch(0.22 0.02 160 / 0.05);
+    --shadow-lg: 0 2px 6px oklch(0.22 0.02 160 / 0.06), 0 12px 28px oklch(0.22 0.02 160 / 0.07);
+    --shadow-xl: 0 2px 8px oklch(0.22 0.02 160 / 0.06), 0 20px 40px oklch(0.22 0.02 160 / 0.08);
+    --shadow-2xl: 0 4px 12px oklch(0.22 0.02 160 / 0.07), 0 28px 56px oklch(0.22 0.02 160 / 0.09);
+}
+
+:root {
+    /* Warm off-white canvas — the whole app sits on this paper tone so the
+       chat area reads as warm and human rather than sterile white. */
+    --background: #F0EEE9;
+    --chat-surface: #F0EEE9;
+    --foreground: #1B2520;
+    --card: #FFFFFF;
+    --card-foreground: #1B2520;
+    --popover: #FFFFFF;
+    --popover-foreground: #1B2520;
+    /* Deep pine — the single accent of the product. */
+    --primary: #2B7568;
+    --primary-foreground: #F5FAF8;
+    --secondary: #EDEBE3;
+    --secondary-foreground: #1B2520;
+    --muted: #ECEAE2;
+    --muted-foreground: #66756E;
+    --accent: #E6F4EE;
+    --accent-foreground: #1B2520;
+    --destructive: #B35444;
+    --border: #E2E7E4;
+    --input: #DCE1DD;
+    --ring: #2B7568;
+    --chart-1: #2B7568;
+    --chart-2: #D09A4B;
+    --chart-3: #66756E;
+    --chart-4: #4B9A89;
+    --chart-5: #1B2520;
+    --radius: 0.625rem;
+
+    /* Brand accents */
+    --signal: #2B7568;
+    --signal-foreground: #F5FAF8;
+    --signal-soft: #E6F4EE;
+    --ember: #D09A4B;
+    --ember-foreground: #241A06;
+    --ember-soft: #F0E3C9;
+
+    /* Deep "rail" sidebar — the one dark surface in the interface,
+       everything else stays quiet around it. */
+    --sidebar: #111916;
+    --sidebar-foreground: #F4F6F3;
+    --sidebar-primary: #4B9A89;
+    --sidebar-primary-foreground: #F5FAF8;
+    --sidebar-accent: #1B241F;
+    --sidebar-accent-foreground: #F4F6F3;
+    --sidebar-border: rgba(255, 255, 255, 0.07);
+    --sidebar-ring: #4B9A89;
+
+    --rail: #111916;
+    --rail-foreground: #F4F6F3;
+    --rail-muted: #8EA099;
+    --rail-border: rgba(255, 255, 255, 0.07);
+
+    /* Toasts — reuse the paper/ink tokens so notifications read as part of
+       the product rather than a browser default. */
+    --toastify-color-light: var(--card);
+    --toastify-color-success: var(--signal);
+    --toastify-color-error: var(--destructive);
+    --toastify-color-info: var(--signal);
+    --toastify-text-color-light: var(--foreground);
+    --toastify-color-progress-light: var(--signal);
+    --toastify-toast-width: 340px;
+    --toastify-toast-bd-radius: var(--radius-lg);
+    --toastify-toast-shadow: var(--shadow-lg);
+
+    /* Error notification palette */
+    --toast-error: #D94B4B;
+    --toast-error-bg: #FFF4F2;
+    --toast-error-border: #F1D2CE;
+    --toast-error-text: #1B2520;
+}
+
+.dark {
+    --background: #101714;
+    --chat-surface: #101714;
+    --foreground: #F2F5F2;
+    --card: #16201C;
+    --card-foreground: #F2F5F2;
+    --popover: #16201C;
+    --popover-foreground: #F2F5F2;
+    --primary: #35A984;
+    --primary-foreground: #0B100E;
+    --secondary: #223029;
+    --secondary-foreground: #F2F5F2;
+    --muted: #1F2A25;
+    --muted-foreground: #9AA9A2;
+    --accent: #17382E;
+    --accent-foreground: #F2F5F2;
+    --destructive: #D07A6B;
+    --border: #26332E;
+    --input: #26332E;
+    --ring: #35A984;
+    --chart-1: #35A984;
+    --chart-2: #D0A24B;
+    --chart-3: #9AA9A2;
+    --chart-4: #2B7568;
+    --chart-5: #223029;
+
+    --signal: #35A984;
+    --signal-foreground: #0B100E;
+    --signal-soft: #17382E;
+    --ember: #D0A24B;
+    --ember-foreground: #1A1404;
+    --ember-soft: #3A2F16;
+
+    --sidebar: #0B100E;
+    --sidebar-foreground: #F2F5F2;
+    --sidebar-primary: #35A984;
+    --sidebar-primary-foreground: #0B100E;
+    --sidebar-accent: #17382E;
+    --sidebar-accent-foreground: #F2F5F2;
+    --sidebar-border: #26332E;
+    --sidebar-ring: #35A984;
+
+    --rail: #0B100E;
+    --rail-foreground: #F2F5F2;
+    --rail-muted: #9AA9A2;
+    --rail-border: #26332E;
+
+    /* Error notification palette — dark surface variant */
+    --toast-error: #E0716B;
+    --toast-error-bg: #201A19;
+    --toast-error-border: #3B2A28;
+    --toast-error-text: #F2F5F2;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground antialiased;
+    }
+  html {
+    @apply font-sans;
+    }
+  ::selection {
+    background-color: var(--signal-soft);
+    color: var(--foreground);
+  }
+}
+
+/* Chrome, Edge, Safari */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Firefox */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Hide the scrollbar visually while keeping the row scrollable — used by the
+   recent-users avatar strip so it reads as a clean, single-line rail. */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft presence pulse for live status — a gentle opacity breath rather than
+   a glow, so "online" feels like a signal, not a sticker. */
+@keyframes signal-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.signal-pulse {
+  animation: signal-pulse 2.6s ease-in-out infinite;
+}
+
+/* Message entrance — a quiet rise-and-fade so new bubbles land without noise.
+   Applied via the `.message-in` class already present on message rows. */
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-in {
+  animation: message-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Typing dots — a restrained opacity breath instead of a bounce. */
+@keyframes typing-fade {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.typing-dot {
+  animation: typing-fade 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-pulse,
+  .message-in,
+  .typing-dot,
+  .chattline-toast-enter,
+  .chattline-toast-exit {
+    animation: none;
+  }
+
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-duration: 0ms;
+  }
+}
+
+/* Theme switch — a subtle 200ms color cross-fade applied only while the
+   `theme-transition` class is present on <html>, so theme changes feel calm
+   and native without adding persistent motion. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Toast surfaces — quiet card look with a hairline border, matched to the
+   paper/ink theme. */
+.Toastify__toast {
+  border: 1px solid var(--border);
+  font-family: var(--font-sans);
+}
+
+.Toastify__toast-body {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Error toast — compact professional surface: warm-white card, thin subtle
+   border, restrained shadow, rounded corners, no progress bar. */
+.chattline-error-toast {
+  background: var(--toast-error-bg);
+  border: 1px solid var(--toast-error-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  color: var(--toast-error-text);
+  padding: 0.875rem 1rem;
+}
+
+.chattline-error-toast .Toastify__toast-body {
+  padding: 0;
+  margin: 0;
+}
+
+/* Toast motion — a quiet 180ms rise-and-fade instead of a bounce. */
+@keyframes chattline-toast-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes chattline-toast-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+
+.chattline-toast-enter {
+  animation: chattline-toast-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.chattline-toast-exit {
+  animation: chattline-toast-out 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
