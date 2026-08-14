@@ -6,10 +6,10 @@ const NoChatSelected = () => {
         <img
           src="/chat_logo2_removedbg.png"
           alt="CHATTLINE logo"
-          className="h-20 w-20 object-contain"
+            className="brand-logo h-20 w-20 object-contain"
         />
 
-        <span className="-mt-1 font-display text-lg font-bold tracking-tight text-signal">
+        <span className="-mt-1 font-display text-lg font-bold tracking-tight text-foreground">
           CHATTLINE
         </span>
       </div>

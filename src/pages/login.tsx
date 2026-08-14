@@ -46,31 +46,31 @@ const Login = () => {
 
     return (
         <div className="flex min-h-svh bg-background">
-            <aside className="hidden w-[44%] max-w-md flex-col justify-between bg-rail p-10 lg:flex xl:max-w-lg">
+            <aside className="hidden w-[44%] max-w-md flex-col justify-between bg-[#042E59] p-10 lg:flex xl:max-w-lg">
                 <div className="flex items-center gap-2.5">
-                    <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="h-9 w-9 shrink-0 object-contain" />
-                    <span className="font-display text-xl font-semibold tracking-tight text-rail-foreground">
+                    <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="h-9 w-9 shrink-0 object-contain brightness-0 invert" />
+                    <span className="font-display text-xl font-semibold tracking-tight text-white">
                         CHATTLINE
                     </span>
                 </div>
 
                 <div>
-                    <h2 className="font-display text-3xl font-semibold leading-snug text-rail-foreground xl:text-4xl">
+                    <h2 className="font-display text-3xl font-semibold leading-snug text-white xl:text-4xl">
                         Stay connected. Stay close.
                     </h2>
-                    <p className="mt-4 text-sm leading-relaxed text-rail-muted xl:text-base">
+                    <p className="mt-4 text-sm leading-relaxed text-white/80 xl:text-base">
                         Keep your conversations together — simple, clear, and close to the people who matter.
                     </p>
                 </div>
 
-                <p className="text-xs text-rail-muted/70">© 2026 CHATTLINE</p>
+                <p className="text-xs text-white/60">© 2026 CHATTLINE</p>
             </aside>
 
             <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6">
                 <div className="w-full max-w-sm">
                     <div className="mb-8 flex justify-center lg:hidden">
                         <div className="flex items-center gap-2">
-                            <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="h-8 w-8 shrink-0 object-contain" />
+                            <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="brand-logo h-8 w-8 shrink-0 object-contain" />
                             <span className="font-display text-xl font-semibold tracking-tight text-foreground">
                                 CHATTLINE
                             </span>
@@ -148,7 +148,7 @@ const Login = () => {
                         <button
                             type="submit"
                             disabled={authButtonLoading}
-                            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-signal text-sm font-semibold text-signal-foreground transition-colors duration-150 hover:bg-signal/90 active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+                            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-signal text-sm font-semibold text-signal-foreground transition-colors duration-150 hover:bg-signal-hover active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
                         >
                             {authButtonLoading ? (
                                 <>
@@ -165,7 +165,7 @@ const Login = () => {
                         Don't have an account?{" "}
                         <Link
                             to="/register"
-                            className="font-semibold text-signal hover:underline"
+                            className="font-semibold text-link hover:text-link-hover hover:underline"
                         >
                             Create one
                         </Link>

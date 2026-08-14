@@ -132,7 +132,7 @@ const MessageInput = () => {
           type="submit"
           disabled={!message.trim() && !imageBase64 || sendMessageLoader}
           aria-label="Send message"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal text-signal-foreground transition-colors duration-150 hover:bg-signal/90 active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal text-signal-foreground transition-colors duration-150 hover:bg-signal-hover active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
         >
           {sendMessageLoader ? (
             <Loader2 className="animate-spin" size={18} />

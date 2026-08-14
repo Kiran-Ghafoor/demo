@@ -1,6 +1,7 @@
 import type { RootState } from "@/store";
 import { X } from "lucide-react";
 import { useSelector } from "react-redux";
+import UserAvatar from "./UserAvatar";
 
 type UserProfileProps = {
   profilePic?: string;
@@ -32,10 +33,10 @@ const UserProfile = ({ profilePic, username, email, userId, setProfileOpen }: Us
           <X size={20} />
         </button>
 
-        <img
-          src={profilePic || "/default-profile.webp"}
-          alt="Profile"
-          className="h-32 w-32 sm:h-40 sm:w-40 md:h-52 md:w-52 rounded-full object-cover border-4 border-card shadow-sm"
+        <UserAvatar
+          profilePic={profilePic}
+          name={username}
+          className="h-32 w-32 sm:h-40 sm:w-40 md:h-52 md:w-52 rounded-full border-4 border-card shadow-sm text-4xl"
         />
 
         <h1 className="mt-6 font-display text-3xl sm:text-4xl font-semibold text-foreground">

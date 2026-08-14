@@ -11,6 +11,7 @@ import { logout } from "@/slices/authSlice";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "@/store";
 import AddNewUser from "./AddNewUser";
+import UserAvatar from "./UserAvatar";
 import { clearAllChatSlice, markChatAsRead, setSelectedChat, type Chat } from "@/slices/chatStore";
 import { disconnectSocket } from "@/lib/socket";
 import { clearMessages, getMessages } from "@/slices/messageSlice";
@@ -100,14 +101,14 @@ export function AppSidebar() {
     <Sidebar className="h-screen">
       <SidebarHeader className="border-b border-rail-border px-4 pt-4 pb-3">
         <div className="flex items-start gap-3 px-1">
-          <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="h-9 w-9 shrink-0 object-contain" />
+          <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="brand-logo h-9 w-9 shrink-0 object-contain" />
 
           <span className="flex min-w-0 flex-col">
             <span className="font-display truncate text-xl font-bold leading-tight tracking-tight text-rail-foreground">
               {APP_NAME}
             </span>
 
-            <span className="mt-0.5 truncate text-xs font-normal text-[#8EA099]">
+            <span className="mt-0.5 truncate text-xs font-normal text-[#687680]">
               Stay connected. Stay close.
             </span>
           </span>
@@ -128,10 +129,10 @@ export function AppSidebar() {
                     className="group flex w-12 shrink-0 cursor-pointer flex-col items-center gap-1 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring rounded-lg focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
                   >
                     <span className="relative">
-                      <img
-                        src={otherUser.profilePic || "/default-profile.webp"}
-                        alt={otherUser.username}
-                        className="h-12 w-12 rounded-full object-cover ring-1 ring-rail-border transition-colors duration-150 group-hover:ring-signal/60"
+                      <UserAvatar
+                        profilePic={otherUser.profilePic}
+                        name={otherUser.username}
+                        className="h-12 w-12 rounded-full ring-1 ring-rail-border transition-colors duration-150 group-hover:ring-signal/60"
                       />
                       {(onlineChats as string[]).includes(otherUser._id) && (
                         <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-signal ring-2 ring-sidebar"></span>
@@ -156,10 +157,11 @@ export function AppSidebar() {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            onMouseEnter={(e) => e.currentTarget.focus()}
             type="text"
             placeholder="Search people..."
             aria-label="Search people"
-            className="h-9 w-full cursor-text rounded-lg border border-rail-border bg-sidebar-accent/40 pl-9 pr-3 text-sm text-rail-foreground outline-none transition-colors duration-150 placeholder:text-rail-muted/80 hover:border-rail-border/80 focus:border-signal focus:bg-sidebar-accent focus:ring-2 focus:ring-signal/20"
+            className="h-9 w-full cursor-text rounded-lg border border-rail-border bg-sidebar-search pl-9 pr-3 text-sm text-rail-foreground caret-signal outline-none transition-colors duration-150 placeholder:text-rail-muted/80 hover:border-rail-border/80 focus:border-signal focus:ring-2 focus:ring-signal/20"
           />
         </div>
       </SidebarHeader>
@@ -238,15 +240,15 @@ export function AppSidebar() {
                       onClick={() => openChat(chat)}
                       aria-current={isActive ? "true" : undefined}
                       className={`group relative flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left outline-none transition-colors duration-150 select-none cursor-pointer focus-visible:ring-2 focus-visible:ring-sidebar-ring ${isActive
-                        ? "bg-signal/[0.18] before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-signal"
-                        : "hover:bg-signal/[0.12] active:bg-signal/[0.18]"
+                        ? "bg-sidebar-accent text-[#054C96] dark:text-white before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-current"
+                        : "hover:bg-sidebar-accent/70 active:bg-sidebar-accent"
                         }`}
                     >
                       <span className="relative shrink-0">
-                        <img
-                          src={otherUser.profilePic || "/default-profile.webp"}
-                          alt={otherUser.username}
-                          className="h-10 w-10 rounded-full object-cover ring-1 ring-rail-border"
+                        <UserAvatar
+                          profilePic={otherUser.profilePic}
+                          name={otherUser.username}
+                          className="h-10 w-10 rounded-full ring-1 ring-rail-border"
                         />
                         {
                           isOnline && (
@@ -257,7 +259,7 @@ export function AppSidebar() {
 
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-2">
-                          <span className="truncate text-sm font-medium text-rail-foreground">
+                          <span className={`truncate text-sm font-medium ${isActive ? "text-[#054C96] dark:text-white" : "text-rail-foreground"}`}>
                             {otherUser.username}
                           </span>
 
@@ -334,10 +336,10 @@ export function AppSidebar() {
             aria-expanded={showMenu}
             className="flex w-full items-center gap-3 rounded-lg p-2 text-left outline-none transition-colors duration-150 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring cursor-pointer"
           >
-            <img
-              src={user?.profilePic || "/default-profile.webp"}
-              alt={user?.username}
-              className="h-10 w-10 rounded-full object-cover ring-1 ring-rail-border"
+            <UserAvatar
+              profilePic={user?.profilePic}
+              name={user?.username || ""}
+              className="h-10 w-10 rounded-full ring-1 ring-rail-border"
             />
 
             <div className="min-w-0 flex-1">

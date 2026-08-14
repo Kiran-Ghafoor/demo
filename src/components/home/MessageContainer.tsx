@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import NoChatSelected from "./NoChatSelected";
+import UserAvatar from "./UserAvatar";
 import type { AppDispatch, RootState } from "@/store";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -20,6 +21,23 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { updateChatLastMessage } from "@/slices/chatStore";
+
+const dayLabel = (iso?: string) => {
+  if (!iso) return "";
+  const date = new Date(iso);
+  const startOfDay = (d: Date) =>
+    new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const diffDays = Math.round(
+    (startOfDay(new Date()) - startOfDay(date)) / 86400000
+  );
+  if (diffDays === 0) return "Today";
+  if (diffDays === 1) return "Yesterday";
+  return date.toLocaleDateString([], {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
 
 const MessageContainer = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -207,14 +225,28 @@ const MessageContainer = () => {
 
           {messages.length > 0 && (
             <ul className="flex flex-col space-y-2">
-              {messages.map((message) => {
+              {messages.map((message, index) => {
                 const isSender = message.senderId._id === user?._id;
                 const isSelected = selectedIds.includes(message._id!);
                 const isUnread = !isSender && !message.isRead;
+                const showDayDivider =
+                  index === 0 ||
+                  dayLabel(message.createdAt) !==
+                    dayLabel(messages[index - 1].createdAt);
 
                 return (
+                  <Fragment key={message._id}>
+                {showDayDivider && (
                   <li
-                    key={message._id}
+                    className="flex items-center justify-center pt-2 select-none"
+                    aria-hidden="true"
+                  >
+                    <span className="rounded-full bg-accent px-3 py-1 text-[11px] font-medium text-muted-foreground">
+                      {dayLabel(message.createdAt)}
+                    </span>
+                  </li>
+                )}
+                  <li
                     className={`message-in group flex items-end gap-2 sm:gap-3 ${isSender ? "justify-end" : "justify-start"
                       }`}
                   >
@@ -234,12 +266,10 @@ const MessageContainer = () => {
                 )}
 
                 {!isSender && (
-                  <img
-                    src={
-                      message.senderId.profilePic || "/default-profile.webp"
-                    }
-                    alt="User"
-                    className="h-9 w-9 shrink-0 rounded-full border border-border object-cover select-none sm:h-10 sm:w-10"
+                  <UserAvatar
+                    profilePic={message.senderId.profilePic}
+                    name={message.senderId.username}
+                    className="h-9 w-9 shrink-0 rounded-full border border-border select-none sm:h-10 sm:w-10"
                   />
                 )}
 
@@ -285,8 +315,8 @@ const MessageContainer = () => {
                 >
                   <div
                     className={`rounded-xl px-3.5 py-2.5 ${isSender
-                      ? "bg-signal text-signal-foreground rounded-br-[4px]"
-                      : `bg-card text-card-foreground border rounded-bl-[4px] ${isUnread ? "border-signal/50 bg-signal/[0.04]" : "border-border"}`
+                      ? "bg-bubble-out text-bubble-out-foreground rounded-br-[4px]"
+                      : `bg-bubble-in text-bubble-in-foreground border rounded-bl-[4px] ${isUnread ? "border-signal/50 bg-signal/[0.04]" : "border-border"}`
                       }`}
                   >
                     {message.image && (
@@ -335,24 +365,25 @@ const MessageContainer = () => {
                 </div>
 
                 {isSender && (
-                  <img
-                    src={user?.profilePic || "/default-profile.webp"}
-                    alt="Me"
-                    className="h-9 w-9 shrink-0 rounded-full border border-border object-cover select-none sm:h-10 sm:w-10"
+                  <UserAvatar
+                    profilePic={user?.profilePic}
+                    name={user?.username || ""}
+                    className="h-9 w-9 shrink-0 rounded-full border border-border select-none sm:h-10 sm:w-10"
                   />
                 )}
               </li>
-            );
-          })}
+                  </Fragment>
+                );
+              })}
 
           {sendMessageLoader && (
             <div className="animate-in slide-in-from-bottom-2 fade-in duration-300 flex items-end gap-2 sm:gap-3 justify-end">
               <div className="max-w-[75%] sm:max-w-md">
-                <div className="rounded-xl bg-signal px-4 py-3 text-signal-foreground rounded-br-[4px]">
+                <div className="rounded-xl bg-bubble-out px-4 py-3 text-bubble-out-foreground rounded-br-[4px]">
                   <div className="flex items-center gap-1.5">
-                    <span className="typing-dot size-1.5 rounded-full bg-signal-foreground/70 [animation-delay:0ms]" />
-                    <span className="typing-dot size-1.5 rounded-full bg-signal-foreground/70 [animation-delay:150ms]" />
-                    <span className="typing-dot size-1.5 rounded-full bg-signal-foreground/70 [animation-delay:300ms]" />
+                    <span className="typing-dot size-1.5 rounded-full bg-bubble-out-foreground/70 [animation-delay:0ms]" />
+                    <span className="typing-dot size-1.5 rounded-full bg-bubble-out-foreground/70 [animation-delay:150ms]" />
+                    <span className="typing-dot size-1.5 rounded-full bg-bubble-out-foreground/70 [animation-delay:300ms]" />
                   </div>
                 </div>
 
@@ -368,10 +399,10 @@ const MessageContainer = () => {
                 </div>
               </div>
 
-              <img
-                src={user?.profilePic || "/default-profile.webp"}
-                alt="Me"
-                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border border-border object-cover select-none"
+              <UserAvatar
+                profilePic={user?.profilePic}
+                name={user?.username || ""}
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border border-border select-none"
               />
             </div>
           )}

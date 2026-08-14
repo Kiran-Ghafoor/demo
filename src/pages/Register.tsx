@@ -57,7 +57,7 @@ const Register = () => {
         <div className="flex min-h-svh bg-background">
             <aside className="hidden w-[44%] max-w-md flex-col justify-between bg-rail p-10 lg:flex xl:max-w-lg">
                 <div className="flex items-center gap-2.5">
-                    <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="h-9 w-9 shrink-0 object-contain" />
+                    <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="brand-logo h-9 w-9 shrink-0 object-contain" />
                     <span className="font-display text-xl font-semibold tracking-tight text-rail-foreground">
                         CHATTLINE
                     </span>
@@ -79,7 +79,7 @@ const Register = () => {
                 <div className="w-full max-w-sm">
                     <div className="mb-8 flex justify-center lg:hidden">
                         <div className="flex items-center gap-2">
-                            <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="h-8 w-8 shrink-0 object-contain" />
+                            <img src="/chat_logo2_removedbg.png" alt="CHATTLINE logo" className="brand-logo h-8 w-8 shrink-0 object-contain" />
                             <span className="font-display text-xl font-semibold tracking-tight text-foreground">
                                 CHATTLINE
                             </span>
@@ -178,7 +178,7 @@ const Register = () => {
                         <button
                             type="submit"
                             disabled={authButtonLoading}
-                            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-signal text-sm font-semibold text-signal-foreground transition-colors duration-150 hover:bg-signal/90 active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+                            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-signal text-sm font-semibold text-signal-foreground transition-colors duration-150 hover:bg-signal-hover active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
                         >
                             {authButtonLoading ? (
                                 <>
@@ -195,7 +195,7 @@ const Register = () => {
                         Already have an account?{" "}
                         <Link
                             to="/login"
-                            className="font-semibold text-signal hover:underline"
+                            className="font-semibold text-link hover:text-link-hover hover:underline"
                         >
                             Log in
                         </Link>

@@ -14,6 +14,7 @@ import { Loader2, Plus, Search } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
+import UserAvatar from "./UserAvatar";
 
 interface FoundUser {
   _id: string;
@@ -85,7 +86,7 @@ const AddNewUser = () => {
       <DialogTrigger
         aria-label="Add new person"
         title="Add new person"
-        className="absolute right-4 bottom-4 z-20 flex size-14 cursor-pointer items-center justify-center rounded-full bg-signal text-[#F0EEE9] shadow-lg shadow-black/30 transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/60 focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
+        className="absolute right-4 bottom-4 z-20 flex size-14 cursor-pointer items-center justify-center rounded-full bg-signal text-[#F0EEE9] shadow-lg shadow-black/30 transition-all duration-150 hover:bg-signal-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/60 focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
       >
         <Plus size={30} strokeWidth={2.5} />
       </DialogTrigger>
@@ -124,7 +125,7 @@ const AddNewUser = () => {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-xl cursor-pointer bg-signal px-4 py-3 font-medium text-signal-foreground transition-colors duration-150 hover:bg-signal/90 active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 disabled:opacity-70"
+            className="rounded-xl cursor-pointer bg-signal px-4 py-3 font-medium text-signal-foreground transition-colors duration-150 hover:bg-signal-hover active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 disabled:opacity-70"
           >
             {loading ? (
               <Loader2 size={18} className="animate-spin" />
@@ -137,14 +138,10 @@ const AddNewUser = () => {
         {user && (
           <div className="mt-6 rounded-2xl border border-border bg-muted/60 p-4 shadow-sm">
             <div className="flex items-center gap-4">
-              <img
-                src={
-                  user.profilePic ||
-                  user.profilePicture ||
-                  "/default-profile.webp"
-                }
-                alt={user.username}
-                className="h-14 w-14 rounded-full border border-border object-cover"
+              <UserAvatar
+                profilePic={user.profilePic || user.profilePicture}
+                name={user.username}
+                className="h-14 w-14 rounded-full border border-border"
               />
 
               <div className="flex-1">
@@ -160,7 +157,7 @@ const AddNewUser = () => {
 
             <button
               onClick={addChat}
-              className="mt-4 cursor-pointer w-full flex items-center justify-center rounded-xl bg-signal py-3 font-medium text-signal-foreground transition-colors duration-150 hover:bg-signal/90 active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40"
+              className="mt-4 cursor-pointer w-full flex items-center justify-center rounded-xl bg-signal py-3 font-medium text-signal-foreground transition-colors duration-150 hover:bg-signal-hover active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40"
             >
               {loading ? (
                 <Loader2 size={18} className="animate-spin" />

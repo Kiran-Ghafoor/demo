@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "@/store";
 import { markChatAsRead, setSelectedChat, type Chat } from "@/slices/chatStore";
 import { clearMessages, getMessages } from "@/slices/messageSlice";
+import UserAvatar from "./UserAvatar";
 
 const QuickUserRow = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -61,10 +62,10 @@ const QuickUserRow = () => {
             className="group flex shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-xl px-2 py-1 outline-none transition-colors duration-150 hover:bg-signal-soft/70 active:bg-signal-soft focus-visible:ring-2 focus-visible:ring-signal/30"
           >
             <span className="relative shrink-0">
-              <img
-                src={otherUser.profilePic || "/default-profile.webp"}
-                alt={otherUser.username}
-                className="h-12 w-12 rounded-full object-cover ring-1 ring-border"
+              <UserAvatar
+                profilePic={otherUser.profilePic}
+                name={otherUser.username}
+                className="h-12 w-12 rounded-full ring-1 ring-border"
               />
               {(onlineChats as string[]).includes(otherUser._id) && (
                 <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-signal ring-2 ring-card" />

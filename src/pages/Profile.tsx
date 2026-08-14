@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { updateProfilePic } from "@/slices/authSlice";
 import { setTheme } from "@/slices/themeSlice";
 import type { Theme } from "@/lib/theme";
+import UserAvatar from "@/components/home/UserAvatar";
 
 const Profile = () => {
     const { user, updateProfilePicLoading } = useSelector((state: RootState) => state.auth);
@@ -62,10 +63,10 @@ const Profile = () => {
                     {/* Profile Image */}
                     <div className="flex flex-col items-center mb-10">
                         <div className="relative">
-                            <img
-                                src={user?.profilePic || "/default-profile.webp"}
-                                alt="Profile"
-                                className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover ring-1 ring-border"
+                            <UserAvatar
+                                profilePic={user?.profilePic}
+                                name={user?.username || ""}
+                                className="w-28 h-28 sm:w-32 sm:h-32 rounded-full ring-1 ring-border text-3xl"
                             />
 
                             {updateProfilePicLoading && (
@@ -79,7 +80,7 @@ const Profile = () => {
                                 onClick={() => fileInputRef.current?.click()}
                                 disabled={updateProfilePicLoading}
                                 aria-label="Change profile picture"
-                                className="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-signal text-signal-foreground flex items-center justify-center ring-2 ring-background transition-colors duration-150 hover:bg-signal/90 active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 focus-visible:ring-offset-2 cursor-pointer disabled:opacity-50"
+                                className="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-signal text-signal-foreground flex items-center justify-center ring-2 ring-background transition-colors duration-150 hover:bg-signal-hover active:bg-signal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 focus-visible:ring-offset-2 cursor-pointer disabled:opacity-50"
                             >
                                 <Camera size={18} />
                             </button>

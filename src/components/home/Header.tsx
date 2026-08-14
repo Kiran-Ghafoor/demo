@@ -1,5 +1,6 @@
 import { EllipsisVertical } from "lucide-react";
 import { SidebarTrigger } from "../ui/sidebar";
+import UserAvatar from "./UserAvatar";
 import type { AppDispatch, RootState } from "@/store";
 import { useDispatch, useSelector } from "react-redux";
 import { closeChat } from "@/slices/chatStore";
@@ -46,10 +47,10 @@ const Header = ({ setProfileOpen }: { setProfileOpen: (open: boolean) => void; }
           selectedChat && (
             <>
               <div className="relative shrink-0">
-                <img
-                  src={otherUser.profilePic || "/default-profile.webp"}
-                  alt="Profile"
-                  className="h-10 w-10 rounded-full border border-border object-cover"
+                <UserAvatar
+                  profilePic={otherUser.profilePic}
+                  name={otherUser.username}
+                  className="h-10 w-10 rounded-full border border-border"
                 />
 
                 {isOnline && (

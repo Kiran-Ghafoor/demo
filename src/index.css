@@ -18,6 +18,7 @@
     --color-sidebar-primary: var(--sidebar-primary);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar: var(--sidebar);
+    --color-sidebar-search: var(--sidebar-search);
     --color-chart-5: var(--chart-5);
     --color-chart-4: var(--chart-4);
     --color-chart-3: var(--chart-3);
@@ -35,6 +36,7 @@
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
     --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
@@ -49,6 +51,13 @@
     --color-signal: var(--signal);
     --color-signal-foreground: var(--signal-foreground);
     --color-signal-soft: var(--signal-soft);
+    --color-signal-hover: var(--signal-hover);
+    --color-link: var(--link);
+    --color-link-hover: var(--link-hover);
+    --color-bubble-in: var(--bubble-in);
+    --color-bubble-in-foreground: var(--bubble-in-foreground);
+    --color-bubble-out: var(--bubble-out);
+    --color-bubble-out-foreground: var(--bubble-out-foreground);
     --color-ember: var(--ember);
     --color-ember-foreground: var(--ember-foreground);
     --color-ember-soft: var(--ember-soft);
@@ -70,11 +79,11 @@
     --radius-4xl: calc(var(--radius) * 2.6);
     /* Calm, low-opacity shadows tuned to the paper/ink palette so elevation
        reads as subtle layering rather than a heavy drop. */
-    --shadow-sm: 0 1px 2px oklch(0.22 0.02 160 / 0.05);
-    --shadow-md: 0 1px 3px oklch(0.22 0.02 160 / 0.05), 0 6px 16px oklch(0.22 0.02 160 / 0.05);
-    --shadow-lg: 0 2px 6px oklch(0.22 0.02 160 / 0.06), 0 12px 28px oklch(0.22 0.02 160 / 0.07);
-    --shadow-xl: 0 2px 8px oklch(0.22 0.02 160 / 0.06), 0 20px 40px oklch(0.22 0.02 160 / 0.08);
-    --shadow-2xl: 0 4px 12px oklch(0.22 0.02 160 / 0.07), 0 28px 56px oklch(0.22 0.02 160 / 0.09);
+    --shadow-sm: 0 1px 2px oklch(0.22 0.02 220 / 0.05);
+    --shadow-md: 0 1px 3px oklch(0.22 0.02 220 / 0.05), 0 6px 16px oklch(0.22 0.02 220 / 0.05);
+    --shadow-lg: 0 2px 6px oklch(0.22 0.02 220 / 0.06), 0 12px 28px oklch(0.22 0.02 220 / 0.07);
+    --shadow-xl: 0 2px 8px oklch(0.22 0.02 220 / 0.06), 0 20px 40px oklch(0.22 0.02 220 / 0.08);
+    --shadow-2xl: 0 4px 12px oklch(0.22 0.02 220 / 0.07), 0 28px 56px oklch(0.22 0.02 220 / 0.09);
 }
 
 :root {
@@ -82,54 +91,65 @@
        chat area reads as warm and human rather than sterile white. */
     --background: #F0EEE9;
     --chat-surface: #F0EEE9;
-    --foreground: #1B2520;
+    --foreground: #101F2B;
     --card: #FFFFFF;
-    --card-foreground: #1B2520;
+    --card-foreground: #101F2B;
     --popover: #FFFFFF;
-    --popover-foreground: #1B2520;
-    /* Deep pine — the single accent of the product. */
-    --primary: #2B7568;
-    --primary-foreground: #F5FAF8;
-    --secondary: #EDEBE3;
-    --secondary-foreground: #1B2520;
-    --muted: #ECEAE2;
-    --muted-foreground: #66756E;
-    --accent: #E6F4EE;
-    --accent-foreground: #1B2520;
+    --popover-foreground: #101F2B;
+    /* Deep navy — the single accent of the product. */
+    --primary: #054C96;
+    --primary-foreground: #FFFFFF;
+    --primary-hover: #043D7A;
+    --secondary: #E9EEF3;
+    --secondary-foreground: #101F2B;
+    --muted: #E9EEF2;
+    --muted-foreground: #687680;
+    --accent: #E6EFF8;
+    --accent-foreground: #101F2B;
     --destructive: #B35444;
-    --border: #E2E7E4;
-    --input: #DCE1DD;
-    --ring: #2B7568;
-    --chart-1: #2B7568;
+    --border: #D9E0E5;
+    --input: #D9E0E5;
+    --ring: #054C96;
+    --chart-1: #054C96;
     --chart-2: #D09A4B;
-    --chart-3: #66756E;
-    --chart-4: #4B9A89;
-    --chart-5: #1B2520;
+    --chart-3: #687680;
+    --chart-4: #2B6FB8;
+    --chart-5: #101F2B;
     --radius: 0.625rem;
 
     /* Brand accents */
-    --signal: #2B7568;
-    --signal-foreground: #F5FAF8;
-    --signal-soft: #E6F4EE;
+    --signal: #054C96;
+    --signal-foreground: #FFFFFF;
+    --signal-soft: #E6EFF8;
+    --signal-hover: #043D7A;
+    --link: #054C96;
+    --link-hover: #043D7A;
+
+    /* Chat bubbles — quiet, close to the paper tone so the conversation reads calm. */
+    --bubble-in: #E8EEF3;
+    --bubble-in-foreground: #172B3A;
+    --bubble-out: #DCE9F4;
+    --bubble-out-foreground: #102A3D;
     --ember: #D09A4B;
     --ember-foreground: #241A06;
     --ember-soft: #F0E3C9;
 
-    /* Deep "rail" sidebar — the one dark surface in the interface,
-       everything else stays quiet around it. */
-    --sidebar: #111916;
-    --sidebar-foreground: #F4F6F3;
-    --sidebar-primary: #4B9A89;
-    --sidebar-primary-foreground: #F5FAF8;
-    --sidebar-accent: #1B241F;
-    --sidebar-accent-foreground: #F4F6F3;
-    --sidebar-border: rgba(255, 255, 255, 0.07);
-    --sidebar-ring: #4B9A89;
+    /* Pale blue "rail" sidebar — a light surface that stays calm behind the
+       conversation. */
+    --sidebar: #CFDFED;
+    --sidebar-foreground: #101F2B;
+    --sidebar-primary: #B9D0E2;
+    --sidebar-primary-foreground: #054C96;
+    --sidebar-accent: #B9D0E2;
+    --sidebar-accent-foreground: #054C96;
+    --sidebar-border: #D9E0E5;
+    --sidebar-ring: #054C96;
+    --sidebar-search: #F7F9FB;
 
-    --rail: #111916;
-    --rail-foreground: #F4F6F3;
-    --rail-muted: #8EA099;
-    --rail-border: rgba(255, 255, 255, 0.07);
+    --rail: #E8F0F7;
+    --rail-foreground: #101F2B;
+    --rail-muted: #687680;
+    --rail-border: #D9E0E5;
 
     /* Toasts — reuse the paper/ink tokens so notifications read as part of
        the product rather than a browser default. */
@@ -147,61 +167,72 @@
     --toast-error: #D94B4B;
     --toast-error-bg: #FFF4F2;
     --toast-error-border: #F1D2CE;
-    --toast-error-text: #1B2520;
+    --toast-error-text: #101F2B;
 }
 
 .dark {
-    --background: #101714;
-    --chat-surface: #101714;
-    --foreground: #F2F5F2;
-    --card: #16201C;
-    --card-foreground: #F2F5F2;
-    --popover: #16201C;
-    --popover-foreground: #F2F5F2;
-    --primary: #35A984;
-    --primary-foreground: #0B100E;
-    --secondary: #223029;
-    --secondary-foreground: #F2F5F2;
-    --muted: #1F2A25;
-    --muted-foreground: #9AA9A2;
-    --accent: #17382E;
-    --accent-foreground: #F2F5F2;
+    --background: #081C2E;
+    --chat-surface: #081C2E;
+    --foreground: #F2F6FA;
+    --card: #0D2740;
+    --card-foreground: #F2F6FA;
+    --popover: #0D2740;
+    --popover-foreground: #F2F6FA;
+    --primary: #054C96;
+    --primary-foreground: #FFFFFF;
+    --primary-hover: #075CAF;
+    --secondary: #102F4E;
+    --secondary-foreground: #F2F6FA;
+    --muted: #102F4E;
+    --muted-foreground: #AAB9C7;
+    --accent: #12324F;
+    --accent-foreground: #F2F6FA;
     --destructive: #D07A6B;
-    --border: #26332E;
-    --input: #26332E;
-    --ring: #35A984;
-    --chart-1: #35A984;
+    --border: #193B58;
+    --input: #193B58;
+    --ring: #075CAF;
+    --chart-1: #054C96;
     --chart-2: #D0A24B;
-    --chart-3: #9AA9A2;
-    --chart-4: #2B7568;
-    --chart-5: #223029;
+    --chart-3: #AAB9C7;
+    --chart-4: #2E7CC4;
+    --chart-5: #102F4E;
 
-    --signal: #35A984;
-    --signal-foreground: #0B100E;
-    --signal-soft: #17382E;
+    --signal: #054C96;
+    --signal-foreground: #FFFFFF;
+    --signal-soft: #12324F;
+    --signal-hover: #075CAF;
+    --link: #4D8DCA;
+    --link-hover: #6CA7D9;
+
+    /* Chat bubbles — muted navy surfaces so the conversation stays quiet in dark mode. */
+    --bubble-in: #102F49;
+    --bubble-in-foreground: #F2F6FA;
+    --bubble-out: #123F66;
+    --bubble-out-foreground: #F2F6FA;
     --ember: #D0A24B;
     --ember-foreground: #1A1404;
     --ember-soft: #3A2F16;
 
-    --sidebar: #0B100E;
-    --sidebar-foreground: #F2F5F2;
-    --sidebar-primary: #35A984;
-    --sidebar-primary-foreground: #0B100E;
-    --sidebar-accent: #17382E;
-    --sidebar-accent-foreground: #F2F5F2;
-    --sidebar-border: #26332E;
-    --sidebar-ring: #35A984;
+    --sidebar: #042E59;
+    --sidebar-foreground: #F2F6FA;
+    --sidebar-primary: #0A4274;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #0A4274;
+    --sidebar-accent-foreground: #FFFFFF;
+    --sidebar-border: #193B58;
+    --sidebar-ring: #075CAF;
+    --sidebar-search: #0A2740;
 
-    --rail: #0B100E;
-    --rail-foreground: #F2F5F2;
-    --rail-muted: #9AA9A2;
-    --rail-border: #26332E;
+    --rail: #042E59;
+    --rail-foreground: #F2F6FA;
+    --rail-muted: #AAB9C7;
+    --rail-border: #193B58;
 
     /* Error notification palette — dark surface variant */
     --toast-error: #E0716B;
     --toast-error-bg: #201A19;
     --toast-error-border: #3B2A28;
-    --toast-error-text: #F2F5F2;
+    --toast-error-text: #F2F6FA;
 }
 
 @layer base {
@@ -275,6 +306,16 @@
 
 .message-in {
   animation: message-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Brand logo — tints the legacy teal logo image to the navy brand family. */
+.brand-logo {
+  filter: hue-rotate(39deg) saturate(2.1);
+}
+
+/* In dark mode the logo lifts to the lighter brand blue so it stays legible. */
+.dark .brand-logo {
+  filter: hue-rotate(40deg) saturate(1.15) brightness(1.65);
 }
 
 /* Typing dots — a restrained opacity breath instead of a bounce. */
